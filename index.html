@@ -9,13 +9,13 @@
   <title>나루잇 | IT 인프라와 클라우드</title>
   <link rel="icon" type="image/webp" href="assets/icon-home.webp">
   <link rel="preload" href="assets/home.webp" as="image">
-  <link rel="stylesheet" href="site.css?v=383682f6afd6">
-  <script defer src="site.js?v=e1101bae02e5"></script>
+  <link rel="stylesheet" href="site.css?v=06f1822d3ed1">
+  <script defer src="site.js?v=fee6fcd4b854"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-fly" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" d="M20.5 2c-1 .05-2.2.8-3 1.6L13 8.1 4 5.8c-.6-.13-1 .03-1.36.43L1 7.85l8.04 4.46-4.02 4.53-3.02-.37-1.14 1.15L4.4 19.7 6.48 23l1.15-1.15-.45-3.1 4.53-3.98 4.49 8.06 1.69-1.7c.36-.37.49-.83.35-1.35l-2.36-9 4.54-4.47C22.1 4.62 23.1 1.9 20.5 2Z"/>
+      <g transform="rotate(-13 12 12)"><path d="M5.5 10a6.5 6.5 0 1 1 13 0M4 11q8 2 16 0M5 14q7 7 14 0M9 20l-1 1m4-1v2m3-2 1 1"/><rect x="1.5" y="9.5" width="4" height="5" rx="2"/><rect x="18.5" y="9.5" width="4" height="5" rx="2"/></g>
     </symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21.7 11.2c0 4.93-4.32 8.65-9.7 8.65-1.06 0-2.08-.14-3.03-.41l-4.93 1.7.9-4.18a8.1 8.1 0 0 1-2.64-5.76c0-4.81 4.3-8.57 9.7-8.57 5.4 0 9.7 3.76 9.7 8.57Z"/><path d="M7.9 11.4h.01m4 0h.01m4 0h.01" stroke-width="2.65"/></symbol>
@@ -81,20 +81,27 @@
       </nav>
       <div class="top-actions">
         <button id="climate" class="round" aria-expanded="false" aria-controls="weather-panel"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"></svg><span></span></button>
+        <aside id="weather-panel" hidden></aside>
         <button id="language" class="round">EN</button>
         <a class="btn blue top-contact" href="#contact" data-go="contact"><svg class="icon"><use href="#i-chat"/></svg>상담 문의</a>
         <button class="mobile-menu round" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="mobileNav"><svg class="icon"><use href="#i-menu"/></svg></button>
       </div>
-      <aside id="weather-panel" hidden></aside>
       <nav class="drop" id="mobileNav" aria-label="모바일 메뉴" hidden></nav>
     </header>
     <main id="main" tabindex="-1">
       <div id="stage">
         <svg id="map-lines" aria-hidden="true" style="opacity:0"><path/></svg>
         <div id="atlas"></div>
-        <svg id="air-trail" aria-hidden="true"><path/></svg>
-        <div id="aircraft" aria-hidden="true">
-          <img src="assets/plane.webp" alt=""><canvas width="550" height="550"></canvas>
+        <svg id="air-trail" aria-hidden="true">
+          <defs><path id="orbit-line"/></defs>
+          <use href="#orbit-line" class="ion-glow"/><use href="#orbit-line" class="ion-core"/>
+          <use href="#orbit-line" class="ion-pulse" pathLength="100"/>
+          <g class="stardust"></g>
+        </svg>
+        <div id="aircraft">
+          <img src="assets/plane.webp?v=e96868c2c506" alt=""><canvas width="800" height="800" aria-hidden="true"></canvas>
+          <button type="button" id="ship-map" aria-controls="waypoints" aria-label="나루잇호로 목적지 선택"></button>
+          <button type="button" class="round" id="ship-zoom" aria-label="나루잇호 확대" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button>
         </div>
         <div class="spray" aria-hidden="true"><img class="vapor" src="assets/cirrus.webp" alt=""></div>
         <div id="waypoints" hidden></div>
@@ -112,7 +119,7 @@
   </div>
   <dialog id="detail" aria-labelledby="detail-title">
     <div class="dialog-inner">
-      <div class="detail-heading"><img src="assets/icon-about.webp" alt="" width="44" height="44"><h2 id="detail-title"></h2><button class="round" id="close" aria-label="닫기" autofocus><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div class="detail-heading"><img src="assets/icon-about.webp" alt="" width="44" height="44"><h2 id="detail-title"></h2><button id="jump-sequence" hidden type="button"></button><button class="round" id="close" aria-label="닫기" autofocus><svg class="icon"><use href="#i-close"/></svg></button></div>
       <div id="panel"></div>
     </div>
   </dialog>
